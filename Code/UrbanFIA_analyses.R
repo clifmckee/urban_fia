@@ -103,10 +103,21 @@ climate2<-climate %>%
 
 pairs(climate2[,4:6])
 
-##number of plots 
+##number of plots with live trees
 plots<-trees_coords_merge |> 
   select(city, PLOTID) |> 
   unique() |> 
+  group_by(city) |> 
+  summarise(n=length(PLOTID))
+
+##number of plots total 
+plots_all<-trees |> 
+  select(city, PLOTID) |> 
+  unique() |> 
+  group_by(city) |> 
+  summarise(n=length(PLOTID))
+
+tree_records<-trees_coords_merge |> 
   group_by(city) |> 
   summarise(n=length(PLOTID))
 
